@@ -1,0 +1,54 @@
+.board-wrapper {
+    perspective: 1000px;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    /* Make sure container is big enough */
+    margin: 50px auto;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 15px;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: rgba(255, 255, 255, 0.02);
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    /* Initial state set via JS, but good to have fallback */
+    transform: rotateX(20deg) rotateY(0deg);
+}
+
+.board-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateZ(-50px);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(0, 243, 255, 0.2) 0%, rgba(255, 0, 255, 0.1) 50%, transparent 70%);
+    filter: blur(50px);
+    pointer-events: none;
+    z-index: -1;
+    animation: glow-pulse 5s infinite alternate;
+}
+
+@keyframes glow-pulse {
+    0% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) translateZ(-50px) scale(0.9);
+    }
+
+    100% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) translateZ(-50px) scale(1.1);
+    }
+}
